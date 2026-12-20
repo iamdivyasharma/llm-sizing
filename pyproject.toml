@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llmsizing"
+version = "0.1.0"
+description = "Back-of-envelope LLM sizing: GPU memory, training time and serving throughput"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+measure = ["torch", "transformers>=5,<6", "bitsandbytes", "accelerate"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llmsizing"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "RUF"]
